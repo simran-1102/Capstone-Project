@@ -54,6 +54,10 @@ const EmotionRecommendationInputSchema = z.object({
     .array(z.string())
     .optional()
     .describe('An optional list of news categories to filter recommendations.'),
+  emotion: z
+    .enum(['positive', 'neutral', 'negative'])
+    .optional()
+    .describe('An optional emotional state to override the analyzed emotion.'),
 });
 export type EmotionRecommendationInput = z.infer<typeof EmotionRecommendationInputSchema>;
 
@@ -81,19 +85,27 @@ const analyzeUserEmotionAndRecommendNewsFlow = ai.defineFlow(
     const {
       readingHistory,
       categories,
+      emotion
     } = input;
 
-    // Analyze user sentiment
-    const sentimentScore = await analyzeSentiment(readingHistory.join(' '));
+    let emotionalState: 'positive' | 'neutral' | 'negative';
 
-    // Infer emotional state based on sentiment score
-    let emotionalState: 'positive' | 'neutral' | 'negative' = 'neutral';
-    if (sentimentScore > 0.2) {
-      emotionalState = 'positive';
-    } else if (sentimentScore < -0.2) {
-      emotionalState = 'negative';
+    if (emotion) {
+      emotionalState = emotion;
+    } else {
+      // Analyze user sentiment
+      const sentimentScore = await analyzeSentiment(readingHistory.join(' '));
+
+      // Infer emotional state based on sentiment score
+      if (sentimentScore > 0.2) {
+        emotionalState = 'positive';
+      } else if (sentimentScore < -0.2) {
+        emotionalState = 'negative';
+      } else {
+        emotionalState = 'neutral';
+      }
     }
-
+    
     // Get news articles, adjusting query based on emotional state
     let newsQuery = categories ? categories.join(' ') : 'general news';
     if (emotionalState === 'negative') {

@@ -37,7 +37,7 @@ export default function Home() {
   }, [user, isUserLoading, router]);
 
   useEffect(() => {
-    async function getRecommendations() {
+    async function getRecommendations(emotion?: EmotionalState) {
       if (isUserLoading || !user) return;
 
       setIsLoading(true);
@@ -48,6 +48,7 @@ export default function Home() {
       const result = await analyzeUserEmotionAndRecommendNews({
         readingHistory: readingHistory,
         categories: ['Politics', 'Environment', 'Health'],
+        emotion: emotion,
       });
       
       // If user hasn't manually selected an emotion, use the one from AI
@@ -58,29 +59,11 @@ export default function Home() {
       setIsLoading(false);
     }
 
-    getRecommendations();
-  }, [user, isUserLoading]);
+    getRecommendations(selectedEmotion ?? undefined);
+  }, [user, isUserLoading, selectedEmotion]);
 
-  const handleEmotionChange = async (emotion: EmotionalState) => {
+  const handleEmotionChange = (emotion: EmotionalState) => {
     setSelectedEmotion(emotion);
-    setIsLoading(true);
-
-    // This is a placeholder for fetching actual user reading history from Firestore.
-    const readingHistory = mockUser.readingHistory;
-    
-    // Create a new input for the flow based on the selected emotion.
-    const result = await analyzeUserEmotionAndRecommendNews({
-        readingHistory: readingHistory,
-        categories: ['Politics', 'Environment', 'Health'],
-    });
-
-    // We will use the new emotion, but keep the article recommendations from the AI
-    setRecommendation({
-      emotionalState: emotion,
-      recommendedArticles: result.recommendedArticles,
-    });
-    
-    setIsLoading(false);
   };
 
   const getEmotionMessage = () => {
