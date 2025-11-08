@@ -187,4 +187,19 @@ export const articles: Article[] = [
     category: 'Business',
     publishedAt: '2024-05-21T11:30:00Z',
   },
+  // Topic 5: Health
+  {
+    id: '13',
+    topicId: 't5',
+    title: 'New Study Links Regular Exercise to Improved Mental Well-being',
+    summary: 'A comprehensive new study has found strong evidence that regular physical activity can significantly improve mental health, reducing symptoms of depression and anxiety.',
+    content: 'Researchers from the National Institute of Mental Health have published a landmark study in the Journal of Health and Psychology, detailing the profound impact of regular exercise on mental well-being. The decade-long study followed 5,000 participants and found that those who engaged in at least 150 minutes of moderate-intensity exercise per week reported a 40% lower incidence of depression. The study highlights the importance of physical activity as a non-pharmacological approach to mental health care.',
+    imageUrl: 'https://picsum.photos/seed/13/600/400',
+    imageHint: 'person jogging park',
+    source: { name: 'The Neutral Post', logoUrl: '/logos/neutral.png' },
+    bias: 'center',
+    credibilityScore: 91,
+    category: 'Health',
+    publishedAt: '2024-05-22T10:00:00Z',
+  },
 ];
