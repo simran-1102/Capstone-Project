@@ -113,9 +113,9 @@ export default function Home() {
           <Loader2 className="h-10 w-10 animate-spin" />
         </div>
       ): (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
           {recommendedArticles.map((article, index) => (
-            <ArticleCard key={article.id} article={article} priority={index < 3} />
+            <ArticleCard key={article.id} article={article} priority={index < 4} />
           ))}
         </div>
       )}

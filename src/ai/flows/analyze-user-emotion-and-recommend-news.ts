@@ -40,7 +40,7 @@ async function getNewsArticles(query: string, categories?: string[]): Promise<Ar
      );
   }
   
-  return filteredArticles.slice(0, 9);
+  return filteredArticles.slice(0, 12);
 }
 
 
