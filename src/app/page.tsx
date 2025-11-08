@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import { useRouter } from 'next/navigation';
 import { analyzeUserEmotionAndRecommendNews } from '@/ai/flows/analyze-user-emotion-and-recommend-news';
 import { articles, user as mockUser } from '@/lib/data';
 import { ArticleCard } from '@/components/ArticleCard';
@@ -15,18 +16,24 @@ type Recommendation = {
 
 export default function Home() {
   const { user, isUserLoading } = useUser();
+  const router = useRouter();
   const [recommendation, setRecommendation] = useState<Recommendation | null>(null);
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
+    if (!isUserLoading && !user) {
+      router.push('/login');
+    }
+  }, [user, isUserLoading, router]);
+
+  useEffect(() => {
     async function getRecommendations() {
-      if (isUserLoading) return;
+      if (isUserLoading || !user) return;
 
       setIsLoading(true);
       
-      // Use real user's reading history if available, otherwise fall back to mock data.
       // This is a placeholder for fetching actual user reading history from Firestore.
-      const readingHistory = user ? mockUser.readingHistory : mockUser.readingHistory;
+      const readingHistory = mockUser.readingHistory;
 
       const result = await analyzeUserEmotionAndRecommendNews({
         readingHistory: readingHistory,
@@ -52,7 +59,7 @@ export default function Home() {
     }
   };
 
-  if (isLoading || isUserLoading) {
+  if (isLoading || isUserLoading || !user) {
     return (
       <div className="flex justify-center items-center h-[calc(100vh-4rem)]">
         <Loader2 className="h-10 w-10 animate-spin" />
