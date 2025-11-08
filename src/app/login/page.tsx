@@ -23,7 +23,12 @@ import {
 import { Input } from '@/components/ui/input';
 import { Icons } from '@/components/icons';
 import { useRouter } from 'next/navigation';
-import { useAuth, useUser, initiateEmailSignIn, initiateEmailSignUp } from '@/firebase';
+import { useAuth, useUser } from '@/firebase';
+import { 
+  signInWithEmailAndPassword, 
+  createUserWithEmailAndPassword,
+  AuthErrorCodes
+} from 'firebase/auth';
 import { Loader2 } from 'lucide-react';
 
 const formSchema = z.object({
@@ -59,16 +64,32 @@ export default function LoginPage() {
   async function onSubmit(data: FormValues) {
     setIsLoading(true);
     setError(null);
+
+    const action = isLoginView 
+      ? signInWithEmailAndPassword(auth, data.email, data.password)
+      : createUserWithEmailAndPassword(auth, data.email, data.password);
+
     try {
-      if (isLoginView) {
-        initiateEmailSignIn(auth, data.email, data.password);
-      } else {
-        initiateEmailSignUp(auth, data.email, data.password);
-      }
-      // Non-blocking, redirection is handled by the useEffect
+      await action;
+      // Redirection is handled by the useEffect hook
     } catch (e: any) {
-      setError(e.message);
-      setIsLoading(false);
+        let errorMessage = "An unexpected error occurred. Please try again.";
+        switch (e.code) {
+            case AuthErrorCodes.INVALID_EMAIL:
+            case AuthErrorCodes.USER_DELETED:
+            case AuthErrorCodes.INVALID_CREDENTIAL:
+                errorMessage = "Invalid email or password.";
+                break;
+            case AuthErrorCodes.EMAIL_EXISTS:
+                errorMessage = "An account with this email already exists.";
+                break;
+            case AuthErrorCodes.WEAK_PASSWORD:
+                errorMessage = "The password is too weak.";
+                break;
+        }
+        setError(errorMessage);
+    } finally {
+        setIsLoading(false);
     }
   }
 
