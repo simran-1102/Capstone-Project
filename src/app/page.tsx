@@ -42,7 +42,7 @@ export default function Home() {
 
     const result = await analyzeUserEmotionAndRecommendNews({
       readingHistory: readingHistory,
-      categories: ['Politics', 'Environment', 'Health'],
+      categories: ['Politics', 'Environment', 'Health', 'Business'],
       emotion: emotion,
     });
     

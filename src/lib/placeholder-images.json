@@ -55,6 +55,24 @@
       "imageHint": "family budget"
     },
     {
+      "id": "10",
+      "description": "A group of people in a meeting.",
+      "imageUrl": "https://images.unsplash.com/photo-1556761175-59736f1c107e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxwZW9wbGUlMjBtZWV0aW5nfGVufDB8fHx8MTc2MjYyMDA1MHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "people meeting"
+    },
+    {
+      "id": "11",
+      "description": "The exterior of a modern bank building.",
+      "imageUrl": "https://images.unsplash.com/photo-1601597111158-2f4045331f93?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxiYW5rJTIwYnVpbGRpbmd8ZW58MHx8fHwxNzYyNjIwMDUwfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "bank building"
+    },
+    {
+      "id": "12",
+      "description": "A digital stock market graph on a screen.",
+      "imageUrl": "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxzdG9jayUyMG1hcmtldCUyMGdyYXBoJTIwY2hhcnR8ZW58MHx8fHwxNzYyNjIwMDUwfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "stock market graph"
+    },
+    {
       "id": "user",
       "description": "User avatar.",
       "imageUrl": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxwZXJzb24lMjBwb3J0cmFpdHxlbnwwfHx8fDE3NjI1OTQ3NDd8MA&ixlib=rb-4.1.0&q=80&w=1080",
