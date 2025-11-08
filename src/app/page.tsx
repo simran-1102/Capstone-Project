@@ -51,8 +51,10 @@ export default function Home() {
   }, [user, isUserLoading]);
 
   useEffect(() => {
-    getRecommendations(selectedEmotion);
-  }, [selectedEmotion, getRecommendations]);
+    if (user) {
+      getRecommendations(selectedEmotion);
+    }
+  }, [selectedEmotion, user, getRecommendations]);
 
   const getEmotionMessage = () => {
     if (!selectedEmotion) return "Curating your personalized news feed...";
