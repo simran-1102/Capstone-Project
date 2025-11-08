@@ -1,18 +1,48 @@
+'use client';
+
+import { useState, useEffect } from 'react';
 import { analyzeUserEmotionAndRecommendNews } from '@/ai/flows/analyze-user-emotion-and-recommend-news';
-import { articles, user } from '@/lib/data';
+import { articles, user as mockUser } from '@/lib/data';
 import { ArticleCard } from '@/components/ArticleCard';
 import type { Article } from '@/lib/types';
+import { useUser } from '@/firebase';
+import { Loader2 } from 'lucide-react';
 
-export const dynamic = 'force-dynamic';
+type Recommendation = {
+  emotionalState: 'positive' | 'neutral' | 'negative';
+  recommendedArticles: string[];
+};
 
-export default async function Home() {
-  const { emotionalState, recommendedArticles } = await analyzeUserEmotionAndRecommendNews({
-    readingHistory: user.readingHistory,
-    categories: ['Politics', 'Environment', 'Health'],
-  });
+export default function Home() {
+  const { user, isUserLoading } = useUser();
+  const [recommendation, setRecommendation] = useState<Recommendation | null>(null);
+  const [isLoading, setIsLoading] = useState(true);
+
+  useEffect(() => {
+    async function getRecommendations() {
+      if (isUserLoading) return;
+
+      setIsLoading(true);
+      
+      // Use real user's reading history if available, otherwise fall back to mock data.
+      // This is a placeholder for fetching actual user reading history from Firestore.
+      const readingHistory = user ? mockUser.readingHistory : mockUser.readingHistory;
+
+      const result = await analyzeUserEmotionAndRecommendNews({
+        readingHistory: readingHistory,
+        categories: ['Politics', 'Environment', 'Health'],
+      });
+      setRecommendation(result);
+      setIsLoading(false);
+    }
+
+    getRecommendations();
+  }, [user, isUserLoading]);
 
   const getEmotionMessage = () => {
-    switch (emotionalState) {
+    if (!recommendation) return "Curating your personalized news feed...";
+    
+    switch (recommendation.emotionalState) {
       case 'positive':
         return "You seem to be in a positive mood! Here's some engaging content to keep the momentum going.";
       case 'negative':
@@ -22,17 +52,24 @@ export default async function Home() {
     }
   };
 
-  const filteredArticles = articles.filter(article =>
-    recommendedArticles.includes(article.title)
-  );
-  
+  if (isLoading || isUserLoading) {
+    return (
+      <div className="flex justify-center items-center h-[calc(100vh-4rem)]">
+        <Loader2 className="h-10 w-10 animate-spin" />
+      </div>
+    );
+  }
+
+  const filteredArticles = recommendation 
+    ? articles.filter(article => recommendation.recommendedArticles.includes(article.title))
+    : [];
+
   // If AI recommendations are sparse, fill with other articles.
-  const displayArticles = [...filteredArticles];
+  const displayArticles: Article[] = [...filteredArticles];
   if(displayArticles.length < 6) {
     const additionalArticles = articles.filter(a => !displayArticles.find(da => da.id === a.id)).slice(0, 6 - displayArticles.length);
     displayArticles.push(...additionalArticles);
   }
-
 
   return (
     <div className="container mx-auto px-4 py-8">
