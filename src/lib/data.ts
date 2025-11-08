@@ -187,19 +187,19 @@ export const articles: Article[] = [
     category: 'Business',
     publishedAt: '2024-05-21T11:30:00Z',
   },
-  // Topic 5: Health
+  // Topic 5: Politics
   {
     id: '13',
     topicId: 't5',
-    title: 'New Study Links Regular Exercise to Improved Mental Well-being',
-    summary: 'A comprehensive new study has found strong evidence that regular physical activity can significantly improve mental health, reducing symptoms of depression and anxiety.',
-    content: 'Researchers from the National Institute of Mental Health have published a landmark study in the Journal of Health and Psychology, detailing the profound impact of regular exercise on mental well-being. The decade-long study followed 5,000 participants and found that those who engaged in at least 150 minutes of moderate-intensity exercise per week reported a 40% lower incidence of depression. The study highlights the importance of physical activity as a non-pharmacological approach to mental health care.',
-    imageUrl: 'https://picsum.photos/seed/13/600/400',
-    imageHint: 'person jogging park',
+    title: 'Supreme Court to Hear Arguments on Major Voting Rights Case',
+    summary: 'The Supreme Court has scheduled oral arguments for a case that could have significant implications for the future of voting rights and election laws across the country.',
+    content: 'The nation\'s highest court will hear a pivotal case next month concerning the interpretation of the Voting Rights Act. The case, originating from a challenge to a state\'s new electoral map, questions the criteria for what constitutes illegal vote dilution. Legal experts are divided on the potential outcome, with some predicting a decision that could weaken protections for minority voters, while others believe the court will uphold existing precedents. The ruling, expected next year, will be closely watched by civil rights organizations and political parties alike.',
+    imageUrl: 'https://picsum.photos/seed/14/600/400',
+    imageHint: 'supreme court',
     source: { name: 'The Neutral Post', logoUrl: '/logos/neutral.png' },
     bias: 'center',
-    credibilityScore: 91,
-    category: 'Health',
-    publishedAt: '2024-05-22T10:00:00Z',
+    credibilityScore: 93,
+    category: 'Politics',
+    publishedAt: '2024-05-23T10:00:00Z',
   },
 ];

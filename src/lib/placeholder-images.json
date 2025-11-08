@@ -51,7 +51,7 @@
     {
       "id": "9",
       "description": "A family reviewing their budget.",
-      "imageUrl": "https://images.unsplash.com/photo-1706438231376-924f23da45f5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxmYW1pbHklMjBidWRnZXR8ZW58MHx8fHwxNzYyNjIwMDQ4fDA&ixlib-rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1706438231376-924f23da45f5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxmYW1pbHklMjBidWRnZXR8ZW58MHx8fHwxNzYyNjIwMDQ4fDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "family budget"
     },
     {
@@ -73,10 +73,10 @@
       "imageHint": "stock market graph"
     },
     {
-      "id": "13",
-      "description": "Person jogging in a park.",
-      "imageUrl": "https://images.unsplash.com/photo-1638646014847-4dc38613e226?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxwZXJzb24lMjBqb2dnaW5nJTIwcGFya3xlbnwwfHx8fDE3NjI2MjQxNDl8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "person jogging park"
+      "id": "14",
+      "description": "The Supreme Court building.",
+      "imageUrl": "https://images.unsplash.com/photo-1603224345384-9c403d191269?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxzdXByZW1lJTIwY291cnR8ZW58MHx8fHwxNzYyNjI0MjYxfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "supreme court"
     },
     {
       "id": "user",
