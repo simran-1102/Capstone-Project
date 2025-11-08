@@ -1,3 +1,64 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "1",
+      "description": "A protest in front of a government building.",
+      "imageUrl": "https://images.unsplash.com/photo-1760823259093-4afe89fab881?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxwcm90ZXN0JTIwZ292ZXJubWVudHxlbnwwfHx8fDE3NjI2MjAwNDd8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "protest government"
+    },
+    {
+      "id": "2",
+      "description": "The US Capitol building.",
+      "imageUrl": "https://images.unsplash.com/photo-1581097543550-b3cbe2e6ea6e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxjYXBpdG9sJTIwYnVpbGRpbmd8ZW58MHx8fHwxNzYyNTQ4NjgxfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "capitol building"
+    },
+    {
+      "id": "3",
+      "description": "A view of Silicon Valley.",
+      "imageUrl": "https://images.unsplash.com/photo-1592096304832-62463bfdc822?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxzaWxpY29uJTIwdmFsbGV5fGVufDB8fHx8MTc2MjYyMDA0N3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "silicon valley"
+    },
+    {
+      "id": "4",
+      "description": "An artistic representation of the Earth melting.",
+      "imageUrl": "https://images.unsplash.com/photo-1555952255-dc45180d03e1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxlYXJ0aCUyMG1lbHRpbmd8ZW58MHx8fHwxNzYyNjIwMDQ4fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "earth melting"
+    },
+    {
+      "id": "5",
+      "description": "Smokestacks from a factory.",
+      "imageUrl": "https://images.unsplash.com/photo-1750012079449-9cb213dd50cb?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxmYWN0b3J5JTIwc21va2VzdGFja3N8ZW58MHx8fHwxNzYyNjIwMDQ4fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "factory smokestacks"
+    },
+    {
+      "id": "6",
+      "description": "A field with solar panels and wind turbines.",
+      "imageUrl": "https://images.unsplash.com/photo-1575577734794-0c3bf73e71c9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8c29sYXIlMjBwYW5lbHMlMjB3aW5kJTIwdHVyYmluZXN8ZW58MHx8fHwxNzYyNjIwMDQ4fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "solar panels wind turbines"
+    },
+    {
+      "id": "7",
+      "description": "A protest focused on healthcare.",
+      "imageUrl": "https://images.unsplash.com/photo-1654066842109-7de83354d3db?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxwcm90ZXN0JTIwaGVhbHRofGVufDB8fHx8MTc2MjYyMDA0OHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "protest health"
+    },
+    {
+      "id": "8",
+      "description": "A medical chart in a hospital.",
+      "imageUrl": "https://images.unsplash.com/photo-1758691462814-485c3672e447?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxob3NwaXRhbCUyMGNoYXJ0fGVufDB8fHx8MTc2MjYyMDA0N3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "hospital chart"
+    },
+    {
+      "id": "9",
+      "description": "A family reviewing their budget.",
+      "imageUrl": "https://images.unsplash.com/photo-1706438231376-924f23da45f5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxmYW1pbHklMjBidWRnZXR8ZW58MHx8fHwxNzYyNjIwMDQ4fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "family budget"
+    },
+    {
+      "id": "user",
+      "description": "User avatar.",
+      "imageUrl": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxwZXJzb24lMjBwb3J0cmFpdHxlbnwwfHx8fDE3NjI1OTQ3NDd8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "person portrait"
+    }
+  ]
 }

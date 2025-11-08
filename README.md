@@ -1,5 +1,3 @@
-# Firebase Studio
+# PerspectivePilot
 
-This is a NextJS starter in Firebase Studio.
-
-To get started, take a look at src/app/page.tsx.
+A personalized news recommendation system with emotional adaptation and bias transparency.
