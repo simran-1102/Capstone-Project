@@ -125,16 +125,16 @@ const analyzeUserEmotionAndRecommendNewsFlow = ai.defineFlow(
     }
     
     // Get news articles, adjusting query based on emotional state
-    let newsQuery = categories ? categories.join(' ') : 'general news';
+    let newsQuery = 'general news';
     if (emotionalState === 'negative') {
       // Recommend calming or positive news
-      newsQuery = `positive news about ${newsQuery}`; //Bias towards positive news
+      newsQuery = `positive news about ${categories?.join(' ')}`; //Bias towards positive news
     } else if (emotionalState === 'neutral') {
       //Recommend motivation or energetic news
-      newsQuery = `motivational news about ${newsQuery}`;
+      newsQuery = `motivational news about ${categories?.join(' ')}`;
     } else {
       // Limit highly negative news if user appears emotionally vulnerable
-      newsQuery = newsQuery; //No change
+      newsQuery = categories?.join(' ') || 'general news';
     }
 
     const fetchedArticles = await getNewsArticles(newsQuery, categories);
