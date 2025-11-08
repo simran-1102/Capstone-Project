@@ -1,9 +1,9 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { useRouter } from 'next/navigation';
 import { analyzeUserEmotionAndRecommendNews } from '@/ai/flows/analyze-user-emotion-and-recommend-news';
-import { articles, user as mockUser } from '@/lib/data';
+import { user as mockUser } from '@/lib/data';
 import { ArticleCard } from '@/components/ArticleCard';
 import type { Article } from '@/lib/types';
 import { useUser } from '@/firebase';
@@ -18,16 +18,12 @@ import {
 import { Label } from '@/components/ui/label';
 
 type EmotionalState = 'positive' | 'neutral' | 'negative';
-type Recommendation = {
-  emotionalState: EmotionalState;
-  recommendedArticles: string[];
-};
 
 export default function Home() {
   const { user, isUserLoading } = useUser();
   const router = useRouter();
-  const [recommendation, setRecommendation] = useState<Recommendation | null>(null);
-  const [selectedEmotion, setSelectedEmotion] = useState<EmotionalState | null>(null);
+  const [recommendedArticles, setRecommendedArticles] = useState<Article[]>([]);
+  const [selectedEmotion, setSelectedEmotion] = useState<EmotionalState>('neutral');
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
@@ -36,35 +32,27 @@ export default function Home() {
     }
   }, [user, isUserLoading, router]);
 
+  const getRecommendations = useCallback(async (emotion: EmotionalState) => {
+    if (isUserLoading || !user) return;
+
+    setIsLoading(true);
+    
+    // This is a placeholder for fetching actual user reading history from Firestore.
+    const readingHistory = mockUser.readingHistory;
+
+    const result = await analyzeUserEmotionAndRecommendNews({
+      readingHistory: readingHistory,
+      categories: ['Politics', 'Environment', 'Health'],
+      emotion: emotion,
+    });
+    
+    setRecommendedArticles(result.recommendedArticles);
+    setIsLoading(false);
+  }, [user, isUserLoading]);
+
   useEffect(() => {
-    async function getRecommendations(emotion?: EmotionalState) {
-      if (isUserLoading || !user) return;
-
-      setIsLoading(true);
-      
-      // This is a placeholder for fetching actual user reading history from Firestore.
-      const readingHistory = mockUser.readingHistory;
-
-      const result = await analyzeUserEmotionAndRecommendNews({
-        readingHistory: readingHistory,
-        categories: ['Politics', 'Environment', 'Health'],
-        emotion: emotion,
-      });
-      
-      // If user hasn't manually selected an emotion, use the one from AI
-      if (!selectedEmotion) {
-        setSelectedEmotion(result.emotionalState);
-      }
-      setRecommendation(result);
-      setIsLoading(false);
-    }
-
-    getRecommendations(selectedEmotion ?? undefined);
-  }, [user, isUserLoading, selectedEmotion]);
-
-  const handleEmotionChange = (emotion: EmotionalState) => {
-    setSelectedEmotion(emotion);
-  };
+    getRecommendations(selectedEmotion);
+  }, [selectedEmotion, getRecommendations]);
 
   const getEmotionMessage = () => {
     if (!selectedEmotion) return "Curating your personalized news feed...";
@@ -86,16 +74,6 @@ export default function Home() {
       </div>
     );
   }
-  
-  const displayArticles: Article[] = recommendation 
-    ? articles.filter(article => recommendation.recommendedArticles.includes(article.title))
-    : [];
-
-  // If AI recommendations are sparse, fill with other articles.
-  if(displayArticles.length < 6) {
-    const additionalArticles = articles.filter(a => !displayArticles.find(da => da.id === a.id)).slice(0, 6 - displayArticles.length);
-    displayArticles.push(...additionalArticles);
-  }
 
   return (
     <div className="container mx-auto px-4 py-8">
@@ -112,8 +90,8 @@ export default function Home() {
         <div className="flex items-center space-x-2">
           <Label htmlFor="emotion-select">Adjust your mood:</Label>
           <Select
-            value={selectedEmotion || ''}
-            onValueChange={(value: EmotionalState) => handleEmotionChange(value)}
+            value={selectedEmotion}
+            onValueChange={(value: EmotionalState) => setSelectedEmotion(value)}
             disabled={isLoading}
           >
             <SelectTrigger id="emotion-select" className="w-[180px]">
@@ -134,7 +112,7 @@ export default function Home() {
         </div>
       ): (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {displayArticles.map((article, index) => (
+          {recommendedArticles.map((article, index) => (
             <ArticleCard key={article.id} article={article} priority={index < 3} />
           ))}
         </div>

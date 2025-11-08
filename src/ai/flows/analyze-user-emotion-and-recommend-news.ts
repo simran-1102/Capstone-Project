@@ -40,7 +40,7 @@ async function getNewsArticles(query: string, categories?: string[]): Promise<Ar
      );
   }
   
-  return filteredArticles;
+  return filteredArticles.slice(0, 6);
 }
 
 
@@ -61,11 +61,29 @@ const EmotionRecommendationInputSchema = z.object({
 });
 export type EmotionRecommendationInput = z.infer<typeof EmotionRecommendationInputSchema>;
 
+const ArticleSchema = z.object({
+    id: z.string(),
+    topicId: z.string(),
+    title: z.string(),
+    content: z.string(),
+    summary: z.string(),
+    imageUrl: z.string(),
+    imageHint: z.string(),
+    source: z.object({
+      name: z.string(),
+      logoUrl: z.string(),
+    }),
+    bias: z.enum(['left', 'center', 'right']),
+    credibilityScore: z.number(),
+    category: z.string(),
+    publishedAt: z.string(),
+  });
+
 const EmotionRecommendationOutputSchema = z.object({
   emotionalState: z
     .enum(['positive', 'neutral', 'negative'])
     .describe('The inferred emotional state of the user.'),
-  recommendedArticles: z.array(z.string()).describe('Recommended news article titles.'),
+  recommendedArticles: z.array(ArticleSchema).describe('Recommended news articles.'),
 });
 export type EmotionRecommendationOutput = z.infer<typeof EmotionRecommendationOutputSchema>;
 
@@ -121,12 +139,9 @@ const analyzeUserEmotionAndRecommendNewsFlow = ai.defineFlow(
 
     const fetchedArticles = await getNewsArticles(newsQuery, categories);
 
-    //Recommend articles titles
-    const recommendedArticles = fetchedArticles.map(article => article.title);
-
     return {
       emotionalState: emotionalState,
-      recommendedArticles: recommendedArticles,
+      recommendedArticles: fetchedArticles,
     };
   }
 );
