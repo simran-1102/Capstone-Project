@@ -1,0 +1,219 @@
+{
+  "entities": {
+    "User": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "User",
+      "type": "object",
+      "description": "Represents a user of the Personalized News Recommendation System.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the user entity."
+        },
+        "email": {
+          "type": "string",
+          "description": "Email address of the user.",
+          "format": "email"
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Timestamp indicating when the user account was created.",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "description": "Timestamp indicating when the user account was last updated.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "email",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Article": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Article",
+      "type": "object",
+      "description": "Represents a news article.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the article entity."
+        },
+        "title": {
+          "type": "string",
+          "description": "Title of the news article."
+        },
+        "url": {
+          "type": "string",
+          "description": "URL of the news article.",
+          "format": "uri"
+        },
+        "source": {
+          "type": "string",
+          "description": "Source of the news article (e.g., 'New York Times', 'Fox News')."
+        },
+        "biasScore": {
+          "type": "string",
+          "description": "Bias score of the article (left, neutral, right)."
+        },
+        "credibilityScore": {
+          "type": "number",
+          "description": "Credibility score of the article (0-100)."
+        },
+        "categoryId": {
+          "type": "string",
+          "description": "Reference to Category. (Relationship: Category 1:N Article)"
+        },
+        "publishedAt": {
+          "type": "string",
+          "description": "Date and time when the article was published.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "url",
+        "source",
+        "biasScore",
+        "credibilityScore",
+        "categoryId",
+        "publishedAt"
+      ]
+    },
+    "Category": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Category",
+      "type": "object",
+      "description": "Represents a category of news (e.g., 'Politics', 'Sports', 'Technology').",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the category entity."
+        },
+        "name": {
+          "type": "string",
+          "description": "Name of the category."
+        }
+      },
+      "required": [
+        "id",
+        "name"
+      ]
+    },
+    "UserArticle": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "UserArticle",
+      "type": "object",
+      "description": "Represents the articles a user has read",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the UserArticle entity."
+        },
+        "userId": {
+          "type": "string",
+          "description": "Reference to User. (Relationship: User 1:N UserArticle)"
+        },
+        "articleId": {
+          "type": "string",
+          "description": "Reference to Article. (Relationship: Article 1:N UserArticle)"
+        },
+        "readAt": {
+          "type": "string",
+          "description": "Timestamp indicating when the user read the article.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "articleId",
+        "readAt"
+      ]
+    }
+  },
+  "auth": {
+    "providers": [
+      "password",
+      "anonymous"
+    ]
+  },
+  "firestore": {
+    "structure": [
+      {
+        "path": "/users/{userId}",
+        "definition": {
+          "entityName": "User",
+          "schema": {
+            "$ref": "#/backend/entities/User"
+          },
+          "description": "Stores user profile information. Each document represents a user.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier for the user."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/articles/{articleId}",
+        "definition": {
+          "entityName": "Article",
+          "schema": {
+            "$ref": "#/backend/entities/Article"
+          },
+          "description": "Stores news article information. Includes fields for biasScore and credibilityScore.",
+          "params": [
+            {
+              "name": "articleId",
+              "description": "The unique identifier for the article."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/categories/{categoryId}",
+        "definition": {
+          "entityName": "Category",
+          "schema": {
+            "$ref": "#/backend/entities/Category"
+          },
+          "description": "Stores news categories.",
+          "params": [
+            {
+              "name": "categoryId",
+              "description": "The unique identifier for the category."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/user_articles/{userArticleId}",
+        "definition": {
+          "entityName": "UserArticle",
+          "schema": {
+            "$ref": "#/backend/entities/UserArticle"
+          },
+          "description": "Stores the articles that each user has read. Path-based ownership ensures only the user can access this data.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier for the user."
+            },
+            {
+              "name": "userArticleId",
+              "description": "The unique identifier for the user_article entity."
+            }
+          ]
+        }
+      }
+    ],
+    "reasoning": "The Firestore data structure is designed to support the personalized news recommendation system with a focus on scalability, security, and ease of maintenance. It adheres to the principle of Authorization Independence by denormalizing necessary authorization data, thus avoiding costly and insecure `get()` calls in the security rules.\n\nUser data is stored in `/users/{userId}`. Each user document contains the user's profile information. User specific data, such as articles they read, are stored in subcollections `/users/{userId}/user_articles/{userArticleId}`. This allows for efficient querying of a user's read history and also provides path-based ownership.\n\nNews articles are stored in the `/articles/{articleId}` collection. Categories are stored in `/categories/{categoryId}`. UserArticle entities are stored in `/users/{userId}/user_articles/{userArticleId}`. This structure helps secure list operations, ensuring that only the user can view their own read history.\n\nThis design enforces clear ownership and avoids mixing data with different access requirements within the same collection, simplifying security rules. The use of standard naming conventions and explicit state modeling enhances debuggability and maintainability."
+  }
+}
