@@ -40,7 +40,10 @@ async function getNewsArticles(query: string, categories?: string[]): Promise<Ar
      );
   }
   
-  return filteredArticles.slice(0, 12);
+  // Shuffle articles to get a varied list each time
+  const shuffledArticles = filteredArticles.sort(() => 0.5 - Math.random());
+  
+  return shuffledArticles.slice(0, 12);
 }
 
 
